@@ -66,4 +66,6 @@ pip install -r requirements.txt
 
 ## Equipe
 
-- (nomes dos integrantes – máx. 4)
+- Cyntia Lissa
+- Pedro
+- Laura Kido
