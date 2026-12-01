@@ -141,9 +141,6 @@
           {% endfor %}
         </ul>
         <p class="descricao">{{ resultado.descricao }}</p>
-        {% if resultado.fora_da_faixa %}
-          <p class="aviso">Atenção: {{ resultado.fora_da_faixa | join(', ') }} fora da faixa observada na base. A previsão é menos confiável.</p>
-        {% endif %}
       {% else %}
         <div class="vazio">
           <p class="rotulo-resultado"><span class="num">02</span> Resultado</p>

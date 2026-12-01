@@ -32,6 +32,8 @@ CAMPOS = [
      "dica": "Comprimento da asa (nadadeira)."},
 ]
 
+MARGEM = 0.30
+
 # Médias por espécie (seção 8.2 do notebook) – usadas nos botões de exemplo.
 EXEMPLOS = {
     "Adélia":   {"comprimento_bico_mm": 38.8, "profundidade_bico_mm": 18.3, "comprimento_nadadeira_mm": 190},
@@ -86,8 +88,13 @@ def ler_entrada(dados):
         except ValueError:
             erros[campo["nome"]] = "Digite um número."
             continue
-        if valor <= 0:
-            erros[campo["nome"]] = "O valor deve ser positivo."
+        lim_inf = campo["min"] * (1 - MARGEM)
+        lim_sup = campo["max"] * (1 + MARGEM)
+        if not lim_inf <= valor <= lim_sup:
+            erros[campo["nome"]] = (
+                f"Valor fora do intervalo plausível "
+                f"({lim_inf:.1f} a {lim_sup:.1f} {campo['unidade']})."
+            )
             continue
         valores[campo["nome"]] = valor
     return valores, erros
@@ -99,18 +106,16 @@ def prever(valores):
     especie = modelo.predict(entrada)[0]
     probabilidades = modelo.predict_proba(entrada)[0]
 
-    fora_da_faixa = [c["rotulo"] for c in CAMPOS
-                     if not c["min"] <= valores[c["nome"]] <= c["max"]]
-
     return {
         "especie": especie,
         **ESPECIES[especie],
         "probabilidade": float(probabilidades[list(modelo.classes_).index(especie)]),
+        "probabilidade_texto": ">99,9%" if probabilidades.max() > 0.999
+                               else f"{probabilidades.max() * 100:.1f}%".replace(".", ","),
         "probabilidades": sorted(
             ({"classe": classe, "valor": float(p), "cor": ESPECIES[classe]["cor"]}
              for classe, p in zip(modelo.classes_, probabilidades)),
             key=lambda item: item["valor"], reverse=True),
-        "fora_da_faixa": fora_da_faixa,
         "entrada": valores,
     }
 

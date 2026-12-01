@@ -49,7 +49,7 @@ pip install -r requirements.txt
 - **Back-end (`app/app.py`, Flask):** carrega o modelo uma vez ao iniciar; a rota `POST /prever`
   recebe os dados do formulário (JSON ou form comum), valida os campos, monta um DataFrame com as
   colunas na ordem do treinamento e devolve a espécie prevista e a probabilidade de cada classe
-  (`predict` + `predict_proba`). Avisa quando alguma medida está fora da faixa observada na base.
+  (`predict` + `predict_proba`). Recusa valores implausíveis (mais de 30% fora da faixa observada na base).
 - **Front-end (`app/templates/index.html`, `app/static/style.css`, `app/static/script.js`):**
   - formulário com os 3 campos (controle deslizante + número) e botão **Prever**, com modo **ao vivo**
     (prevê a cada mudança, sempre pelo back-end);

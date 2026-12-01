@@ -360,9 +360,6 @@ function mostrarResultado(r, { pularPinguim = true } = {}) {
   painel.querySelector(".confianca .mao").textContent = `— ${fraseConfianca(r.probabilidade)}`;
 
   let extras = "";
-  if (r.fora_da_faixa.length) {
-    extras += `<p class="aviso">⚠ ${esc(r.fora_da_faixa.join(", "))} fora da faixa observada na base. A previsão é menos confiável.</p>`;
-  }
   if (segredo) {
     const acertou = segredo === r.especie;
     extras += `<p class="desafio">🎲 Este pinguim foi sorteado como <b style="color:${ESPECIES[segredo].cor}">${esc(segredo)}</b>.
